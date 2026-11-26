@@ -138,7 +138,7 @@ function createWorld(rng) {
       var d = Math.sqrt(dx * dx + dz * dz * 0.6);
       var rr = isl.size * 0.5;
       if (d < rr) {
-        var dome = (1 - d / rr) * (isl.kind === 'runway' ? 40 : 150);
+        var dome = (1 - d / rr) * (isl.kind === 'runway' ? 25 : 150);
         if (dome > h) h = dome;
       }
     }
@@ -174,7 +174,7 @@ function createWorld(rng) {
     if (state.ringsHit === 36) feats.push('RING MASTER — all 36 rings');
     if (state.crashes === 0) feats.push('NO CRASH — clean run');
     if (state.maxCombo >= 8) feats.push('COMBO x8 — unstoppable');
-    if (state.fuel > 50) feats.push('FUEL SAVER — landed with fuel to spare');
+    if (state.endReason === 'delivered' && state.fuel > 50) feats.push('FUEL SAVER — landed with fuel to spare');
     if (state.perfectLegs > 0) feats.push('PERFECT LEG — 12/12 rings');
     if (state.parcels === 3) feats.push('ALL PARCELS DELIVERED');
     return feats;
@@ -325,8 +325,8 @@ function createWorld(rng) {
     // Landing: on the runway strip, low and slow.
     if (state.phase === 'landing') {
       var rz = state.runwayZ;
-      if (state.z >= rz - 500 && state.z <= rz + 500) {
-        if (state.alt < 95 && state.speed < 115 && Math.abs(state.x) < 130) {
+      if (state.z >= rz - 600 && state.z <= rz + 600) {
+        if (state.alt < 110 && state.speed < 125 && Math.abs(state.x) < 150) {
           return landPlane();
         }
       }

@@ -15,8 +15,10 @@ function autopilot(state) {
   if (state.phase === 'landing') {
     targetX = 0;
     var dz = state.runwayZ - state.z;
-    targetAlt = dz > 600 ? 300 : Math.max(60, 60 + dz * 0.35);
-    throttle = dz > 800 ? 0.55 : 0.3;
+    // Slow down EARLY: the runway only accepts a slow plane, and the
+    // approach is short — brake from 1200 out, crawl the last 600.
+    targetAlt = dz > 1200 ? 320 : dz > 600 ? 220 : Math.max(60, 60 + dz * 0.35);
+    throttle = dz > 1200 ? 0.55 : dz > 600 ? 0.35 : 0.12;
   } else {
     var ring = state.rings[state.ringIndex];
     if (ring) {

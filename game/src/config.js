@@ -59,11 +59,11 @@ var FUEL_MAX = 100;
 var BEST_KEY = 'auroraCourierBest';
 var RUNS_KEY = 'auroraCourierRuns';
 
-// Grade thresholds on final score.
+// Grade thresholds on final score (a full 3-leg perfect run scores ~22,000).
 var GRADES = [
-  { min: 8500, grade: 'S' },
-  { min: 6500, grade: 'A' },
-  { min: 4500, grade: 'B' },
-  { min: 2500, grade: 'C' },
+  { min: 18000, grade: 'S' },
+  { min: 12000, grade: 'A' },
+  { min: 8000, grade: 'B' },
+  { min: 4500, grade: 'C' },
   { min: 0, grade: 'D' },
 ];
