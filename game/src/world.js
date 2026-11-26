@@ -112,7 +112,7 @@ function createWorld(rng) {
       phase: 'rings',
       runwayZ: 0,
       landed: false,
-      z: 0, x: 0, alt: 420, speed: LEGS[0].speed, heading: 0, time: 0,
+      z: 0, x: 0, alt: 420, speed: LEGS[0].speed, heading: 0, time: 0, totalTime: 0,
       score: 0, coins: 0, combo: 0, maxCombo: 0,
       fuel: FUEL_MAX, fuelMax: FUEL_MAX,
       lives: LIVES, parcels: 0, ringsHit: 0, ringsMissed: 0,
@@ -238,6 +238,7 @@ function createWorld(rng) {
     if (!state) return 0;
     var events = 0;
     state.time += dt;
+    state.totalTime += dt;
 
     var leg = state.leg;
     var maxSpeed = PLANE.maxSpeed * (1 + (state.speedBoost || 0));

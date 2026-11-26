@@ -181,7 +181,7 @@ function createRenderer(canvas) {
     }
   }
 
-  function drawRunway(state) {
+  function drawRunway(state, screen) {
     var rz = state.runwayZ;
     var near = project(0, 0, rz - 420, state);
     var far = project(0, 0, rz + 420, state);
@@ -203,8 +203,9 @@ function createRenderer(canvas) {
     }
     // Threshold stripes + "07" numbers.
     text('07', far.x, far.y - 14 * far.s, Math.max(10, 26 * far.s), '#f5f0dc', 'center');
-    // Beacon: a column of light while landing is the goal.
-    if (state.phase === 'landing') {
+    // Beacon: a column of light while landing is the goal (play screen only —
+    // the draft/win overlays already say what happened).
+    if (state.phase === 'landing' && screen === SCREEN_PLAY) {
       var b = project(0, 0, rz, state);
       var pulse = 0.35 + 0.25 * Math.sin(state.time * 5);
       ctx.fillStyle = 'rgba(255, 190, 80, ' + pulse.toFixed(3) + ')';
@@ -267,11 +268,11 @@ function createRenderer(canvas) {
     // Nav lights.
     ctx.fillStyle = '#ff3b30'; ctx.beginPath(); ctx.arc(-332, 34, 7, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = '#34d17b'; ctx.beginPath(); ctx.arc(332, 34, 7, 0, Math.PI * 2); ctx.fill();
-    // Tail fin + tailplane.
+    // Tail fin: swept vertical stabiliser with a yellow tip.
     ctx.fillStyle = '#e8552d';
-    ctx.beginPath(); ctx.moveTo(-16, -58); ctx.lineTo(0, -128); ctx.lineTo(18, -58); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-22, -48); ctx.lineTo(-8, -124); ctx.lineTo(16, -124); ctx.lineTo(22, -48); ctx.closePath(); ctx.fill();
     ctx.fillStyle = '#ffd76e';
-    ctx.beginPath(); ctx.moveTo(-4, -96); ctx.lineTo(0, -122); ctx.lineTo(5, -96); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-8, -124); ctx.lineTo(16, -124); ctx.lineTo(13, -104); ctx.lineTo(-5, -104); ctx.closePath(); ctx.fill();
     ctx.fillStyle = '#c93a1c';
     ctx.beginPath(); ctx.moveTo(-120, -40); ctx.lineTo(-16, -52); ctx.lineTo(-16, -34); ctx.lineTo(-120, -28); ctx.closePath(); ctx.fill();
     ctx.beginPath(); ctx.moveTo(120, -40); ctx.lineTo(16, -52); ctx.lineTo(16, -34); ctx.lineTo(120, -28); ctx.closePath(); ctx.fill();
@@ -280,9 +281,11 @@ function createRenderer(canvas) {
     roundRect(-34, -72, 68, 190, 30); ctx.fill();
     ctx.fillStyle = '#e8552d';
     ctx.fillRect(-34, -20, 68, 16);
-    ctx.fillStyle = '#2b3a4a';
-    ctx.font = '700 16px Verdana, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText('KAKATUA-7', 0, 76);
+    // Livery name across the wings (the fuselage is too narrow for it).
+    ctx.fillStyle = '#fff';
+    ctx.font = '700 17px Verdana, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('KAKATUA-7', -180, 26);
+    ctx.fillText('AURORA', 180, 26);
     // Cockpit windows (seen from behind: the rear canopy glint).
     ctx.fillStyle = '#7ec8e8';
     roundRect(-22, -64, 44, 26, 10); ctx.fill();
@@ -487,7 +490,7 @@ function createRenderer(canvas) {
     var stats = [
       ['RINGS', state.ringsHit + ' / 36'], ['PARCELS', state.parcels + ' / 3'],
       ['PERFECT RINGS', String(state.perfectRings)], ['CRASHES', String(state.crashes)],
-      ['TIME', fmtTime(state.time)], ['COINS', '◉ ' + state.coins],
+      ['TIME', fmtTime(state.totalTime)], ['COINS', '◉ ' + state.coins],
     ];
     for (var i = 0; i < stats.length; i += 1) {
       var sx = 300 + (i % 3) * 240;
@@ -496,15 +499,17 @@ function createRenderer(canvas) {
       text(stats[i][1], sx, sy + 26, 24, '#fff');
     }
     // Feats.
-    text('FEATS  ' + state.feats.length + ' / 6', 640, 472, 16, '#ffd76e', 'center');
+    text('FEATS  ' + state.feats.length + ' / 6', 640, 470, 16, '#ffd76e', 'center');
     for (var f = 0; f < state.feats.length; f += 1) {
-      text('★ ' + state.feats[f], 640, 498 + f * 22, 15, '#e8f2f8', 'center');
+      text('★ ' + state.feats[f], 640, 494 + f * 20, 15, '#e8f2f8', 'center');
     }
-    // Last runs + next goal.
+    // Last runs + next goal + press-to-fly, laid out after the feats so
+    // nothing ever overlaps, however many feats there are.
+    var below = 494 + state.feats.length * 20 + 16;
     var runsLine = runs && runs.length ? runs.slice(0, 3).map(function (r) { return r.score + ' (' + r.grade + ')'; }).join('   ·   ') : '—';
-    text('LAST RUNS:  ' + runsLine, 640, 498 + Math.max(state.feats.length, 1) * 22 + 14, 14, '#9fb8c8', 'center');
-    text('NEXT GOAL:  beat STORM route on HARD — 36/36 rings, no crash', 640, 498 + Math.max(state.feats.length, 1) * 22 + 40, 15, '#ffd76e', 'center');
-    text('PRESS SPACE TO FLY AGAIN', 640, 660, 22, '#fff', 'center');
+    text('LAST RUNS:  ' + runsLine, 640, below, 14, '#9fb8c8', 'center');
+    text('NEXT GOAL:  beat STORM route on HARD — 36/36 rings, no crash', 640, below + 24, 15, '#ffd76e', 'center');
+    text('PRESS SPACE TO FLY AGAIN', 640, below + 58, 22, '#fff', 'center');
   }
 
   function drawPaused() {
@@ -521,7 +526,7 @@ function createRenderer(canvas) {
     // Islands far to near, then runway, then rings far to near.
     var islands = state.islands.slice().sort(function (a, b) { return b.z - a.z; });
     for (var i = 0; i < islands.length; i += 1) drawIsland(islands[i], state);
-    drawRunway(state);
+    drawRunway(state, screen);
     var rings = state.rings.slice().sort(function (a, b) { return b.z - a.z; });
     for (var r = 0; r < rings.length; r += 1) drawRing(rings[r], state);
     drawPlane(state, screen);

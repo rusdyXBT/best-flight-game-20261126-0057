@@ -120,5 +120,8 @@ function stageShot(name, world, seed) {
   }
   // Report the screen the sim actually reached — never a requested one.
   state = world.getState();
+  // A staged win beats the staged best (8,400), so the live game would
+  // show the NEW BEST badge — mirror that here instead of hiding it.
+  if (state.screen === 'over' && state.endReason === 'delivered' && state.score > 8400) state.newBest = true;
   return { screen: state.screen, best: 8400 };
 }
