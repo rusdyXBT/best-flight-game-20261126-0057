@@ -93,6 +93,7 @@ function runGame() {
       if (actions & 8) { world.applyUpgrade(state.draftCards[0].apply); audio.click(); announce('Upgrade taken — press Space to fly leg ' + (state.legIndex + 2) + '.'); }
       else if (actions & 16) { world.applyUpgrade(state.draftCards[1].apply); audio.click(); announce('Upgrade taken — press Space to fly leg ' + (state.legIndex + 2) + '.'); }
       else if (actions & 32) { world.applyUpgrade(state.draftCards[2].apply); audio.click(); announce('Upgrade taken — press Space to fly leg ' + (state.legIndex + 2) + '.'); }
+      else if (actions & 64) { if (world.rerollDraft()) { audio.click(); announce('Rerolled — pick one.'); } else announce('Not enough coins to reroll.'); }
       else if (actions & ACTION_CONFIRM) { world.nextLeg(); screen = SCREEN_PLAY; announce('Flying leg ' + (state.legIndex + 1) + '.'); }
     } else if (screen === SCREEN_OVER) {
       if (actions & ACTION_CONFIRM) { world.reset(); screen = SCREEN_TITLE; announce('Aurora Courier. Press Space or click to start.'); }

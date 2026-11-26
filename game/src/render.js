@@ -281,8 +281,8 @@ function createRenderer(canvas) {
     ctx.fillStyle = '#e8552d';
     ctx.fillRect(-34, -20, 68, 16);
     ctx.fillStyle = '#2b3a4a';
-    ctx.font = '700 15px Verdana, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText('KAKATUA-7', 0, 52);
+    ctx.font = '700 16px Verdana, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('KAKATUA-7', 0, 76);
     // Cockpit windows (seen from behind: the rear canopy glint).
     ctx.fillStyle = '#7ec8e8';
     roundRect(-22, -64, 44, 26, 10); ctx.fill();

@@ -19,9 +19,9 @@ var HORIZON_Y = 330;
 
 // The three legs (routes). Each leg is 12 rings + one runway landing.
 var LEGS = [
-  { name: 'PALM', island: 'Pulau Palm', rings: 12, time: 150, wind: 0, gust: 0, storm: false, ringR: 95, speed: 150 },
-  { name: 'CORAL', island: 'Pulau Coral', rings: 12, time: 150, wind: 26, gust: 0, storm: false, ringR: 85, speed: 160 },
-  { name: 'STORM', island: 'Pulau Storm', rings: 12, time: 165, wind: 40, gust: 55, storm: true, ringR: 80, speed: 170 },
+  { name: 'PALM', island: 'Pulau Palm', rings: 12, time: 75, wind: 0, gust: 0, storm: false, ringR: 95, speed: 150 },
+  { name: 'CORAL', island: 'Pulau Coral', rings: 12, time: 75, wind: 26, gust: 0, storm: false, ringR: 85, speed: 160 },
+  { name: 'STORM', island: 'Pulau Storm', rings: 12, time: 90, wind: 40, gust: 55, storm: true, ringR: 80, speed: 170 },
 ];
 
 // Flight model.
@@ -42,7 +42,7 @@ var SCORE = {
   legBonus: 500,
   perfectBonus: 250, // all 12 rings in a leg
   fuelPerRing: 9, // fuel points back per ring
-  fuelDrain: 0.32, // fuel points per second at cruise (faster = more)
+  fuelDrain: 0.5, // fuel points per second at cruise (faster = more)
 };
 
 // Upgrades drafted between legs (pick 1 of 3, keys 1-3).

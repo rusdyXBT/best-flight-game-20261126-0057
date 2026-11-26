@@ -18,6 +18,7 @@ function createInput(canvas) {
     if (e.code === 'Digit1') actions |= 8;
     if (e.code === 'Digit2') actions |= 16;
     if (e.code === 'Digit3') actions |= 32;
+    if (e.code === 'KeyR') actions |= 64;
     if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].indexOf(e.code) >= 0) e.preventDefault();
   }
   function onKeyUp(e) { keys[e.code] = false; }

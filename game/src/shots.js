@@ -101,21 +101,22 @@ function stagePlay(world) {
 function stageShot(name, world, seed) {
   world.reset(seed || SHOT_SEED);
   var state = world.getState();
+  // The staged legs are REAL play: the world must be on the play screen,
+  // or playLeg breaks at once and the overlays below would be faked.
+  if (name === 'play' || name === 'draft' || name === 'end') state.screen = 'play';
   if (name === 'play') {
     stagePlay(world);
-    return { screen: SCREEN_PLAY, best: 8400 };
-  }
-  if (name === 'draft') {
+  } else if (name === 'draft') {
     stageDraft(world);
-    return { screen: SCREEN_DRAFT, best: 8400 };
-  }
-  if (name === 'end') {
+  } else if (name === 'end') {
     stageEnd(world);
-    return { screen: SCREEN_OVER, best: 8400 };
+  } else {
+    // start: attract flight for 8 seconds behind the title screen.
+    for (var i = 0; i < Math.floor(8 / STEP); i += 1) {
+      world.step(STEP, 0, 0, 0.55, true);
+    }
   }
-  // start: attract flight for 8 seconds behind the title screen.
-  for (var i = 0; i < Math.floor(8 / STEP); i += 1) {
-    world.step(STEP, 0, 0, 0.55, true);
-  }
-  return { screen: SCREEN_TITLE, best: 8400 };
+  // Report the screen the sim actually reached — never a requested one.
+  state = world.getState();
+  return { screen: state.screen, best: 8400 };
 }
