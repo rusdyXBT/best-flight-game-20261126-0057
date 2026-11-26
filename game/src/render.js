@@ -475,15 +475,15 @@ function createRenderer(canvas) {
     var reason = { delivered: 'All 3 parcels delivered — the islands eat tonight.', time: 'OUT OF TIME — the clock beat the courier.', crashed: '3 CRASHES — KAKATUA-7 is in the hangar.' }[state.endReason] || state.endReason;
     text(reason, 640, 132, 18, '#fff', 'center');
     // Grade + score.
-    panel(440, 160, 400, 110, 0.75);
-    text('GRADE', 480, 190, 14, '#ffb347');
-    text(state.grade, 480, 232, 54, '#ffd76e');
-    text('SCORE', 600, 190, 14, '#ffb347');
-    text(String(state.score), 600, 232, 40, '#fff');
+    panel(430, 160, 440, 110, 0.75);
+    text('GRADE', 470, 190, 14, '#ffb347');
+    text(state.grade, 470, 232, 54, '#ffd76e');
+    text('SCORE', 585, 190, 14, '#ffb347');
+    text(String(state.score), 585, 232, 34, '#fff');
     if (state.newBest) {
       ctx.fillStyle = '#ff9d2e';
-      roundRect(700, 196, 120, 34, 8); ctx.fill();
-      text('★ NEW BEST', 760, 214, 15, '#1d1206', 'center');
+      roundRect(725, 196, 125, 34, 8); ctx.fill();
+      text('★ NEW BEST', 787, 214, 15, '#1d1206', 'center');
     }
     // Stats grid.
     panel(280, 292, 720, 150, 0.7);
